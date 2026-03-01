@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+// Create store
 const useThemeStore = create(
   persist(
     (set) => ({
@@ -15,4 +16,8 @@ const useThemeStore = create(
   )
 );
 
+// ✅ Named export
+export { useThemeStore };
+
+// ✅ Default export bhi add kar do
 export default useThemeStore;

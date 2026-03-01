@@ -1,10 +1,11 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
 const Button = ({ 
   children, 
   variant = 'primary', 
   size = 'md',
+  icon: Icon,
+  iconPosition = 'left',
   onClick, 
   type = 'button',
   disabled = false,
@@ -12,27 +13,29 @@ const Button = ({
   className = '',
   ...props 
 }) => {
-  const baseClass = 'btn';
-  const variantClass = {
-    primary: 'btn-primary',
-    secondary: 'btn-secondary',
-    outline: 'btn-outline',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-  }[variant];
+  const variants = {
+    primary: 'bg-primary-600 text-white hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900',
+    secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600',
+    outline: 'border border-gray-300 text-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800',
+    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-2 focus:ring-red-500',
+    success: 'bg-green-600 text-white hover:bg-green-700 focus:ring-2 focus:ring-green-500',
+  };
 
-  const sizeClass = {
+  const sizes = {
     sm: 'px-3 py-1.5 text-sm',
     md: 'px-4 py-2',
     lg: 'px-6 py-3 text-lg',
-  }[size];
+  };
 
   return (
     <button
       type={type}
       className={`
-        ${baseClass} 
-        ${variantClass} 
-        ${sizeClass}
+        inline-flex items-center justify-center gap-2
+        font-medium rounded-lg transition-all duration-200
+        disabled:opacity-50 disabled:cursor-not-allowed
+        ${variants[variant]}
+        ${sizes[size]}
         ${fullWidth ? 'w-full' : ''}
         ${className}
       `}
@@ -40,20 +43,11 @@ const Button = ({
       disabled={disabled}
       {...props}
     >
+      {Icon && iconPosition === 'left' && <Icon className="w-4 h-4" />}
       {children}
+      {Icon && iconPosition === 'right' && <Icon className="w-4 h-4" />}
     </button>
   );
-};
-
-Button.propTypes = {
-  children: PropTypes.node.isRequired,
-  variant: PropTypes.oneOf(['primary', 'secondary', 'outline', 'danger']),
-  size: PropTypes.oneOf(['sm', 'md', 'lg']),
-  onClick: PropTypes.func,
-  type: PropTypes.oneOf(['button', 'submit', 'reset']),
-  disabled: PropTypes.bool,
-  fullWidth: PropTypes.bool,
-  className: PropTypes.string,
 };
 
 export default Button;

@@ -1,14 +1,14 @@
 import React, { Fragment } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
-import PropTypes from 'prop-types';
 
 const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
-  const sizeClasses = {
+  const sizes = {
     sm: 'max-w-md',
     md: 'max-w-lg',
     lg: 'max-w-2xl',
     xl: 'max-w-4xl',
+    full: 'max-w-6xl',
   };
 
   return (
@@ -23,7 +23,7 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="modal-overlay" />
+          <div className="fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70" />
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-y-auto">
@@ -37,16 +37,16 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <Dialog.Panel className={`modal-content ${sizeClasses[size]}`}>
-                <div className="flex justify-between items-center p-6 border-b border-gray-200 dark:border-gray-700">
-                  <Dialog.Title className="text-lg font-semibold">
+              <Dialog.Panel className={`w-full ${sizes[size]} transform overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-xl transition-all`}>
+                <div className="flex justify-between items-center px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                  <Dialog.Title className="text-lg font-semibold text-gray-900 dark:text-white">
                     {title}
                   </Dialog.Title>
                   <button
                     onClick={onClose}
                     className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                   >
-                    <XMarkIcon className="w-5 h-5" />
+                    <XMarkIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                   </button>
                 </div>
                 <div className="p-6">{children}</div>
@@ -57,14 +57,6 @@ const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
       </Dialog>
     </Transition>
   );
-};
-
-Modal.propTypes = {
-  isOpen: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
-  title: PropTypes.string.isRequired,
-  children: PropTypes.node.isRequired,
-  size: PropTypes.oneOf(['sm', 'md', 'lg', 'xl']),
 };
 
 export default Modal;

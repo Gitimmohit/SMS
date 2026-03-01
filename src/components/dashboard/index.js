@@ -1,0 +1,10 @@
+export { default as StatsCards } from './StatsCards';
+export { default as StudentsChart } from './StudentsChart';
+export { default as EarningsPieChart } from './EarningsPieChart';
+export { default as WeeklySchedule } from './WeeklySchedule';
+export { default as RecentActivities } from './RecentActivities';
+export { default as AttendanceOverview } from './AttendanceOverview';
+export { default as ClassDistribution } from './ClassDistribution';
+export { default as FeeCollectionChart } from './FeeCollectionChart';
+export { default as UpcomingEvents } from './UpcomingEvents';
+export { default as TeacherStats } from './TeacherStats';

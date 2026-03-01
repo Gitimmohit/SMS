@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+// ✅ FIXED: Correct import (default import)
 import useThemeStore from '../store/themeStore';
 
 const useTheme = () => {
