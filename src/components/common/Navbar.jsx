@@ -4,7 +4,7 @@ import ThemeToggle from './ThemeToggle';
 
 const Navbar = ({ toggleSidebar, isMobile, sidebarOpen }) => {
   return (
-    <nav className="fixed top-0 left-0 right-0 h-16 bg-white dark:bg-gray-900 z-50 px-4 sm:px-6"
+    <nav className="h-16 bg-white dark:bg-gray-900 px-4 sm:px-6"
          style={{ boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1)' }}>
       <div className="flex items-center justify-between h-full">
         {/* Left Section */}

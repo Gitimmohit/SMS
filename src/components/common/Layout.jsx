@@ -29,8 +29,8 @@ const Layout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      {/* Navbar - Fixed at top */}
+    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900 overflow-hidden">
+      {/* Navbar */}
       <Navbar toggleSidebar={toggleSidebar} isMobile={isMobile} sidebarOpen={sidebarOpen} />
 
       {/* Overlay for mobile when sidebar is open */}
@@ -41,33 +41,30 @@ const Layout = () => {
         />
       )}
 
-      <div className="flex relative">
+      {/* Main container */}
+      <div className="flex flex-1 overflow-hidden relative">
         {/* Sidebar */}
-        <Sidebar 
-          isOpen={sidebarOpen} 
-          isMobile={isMobile}
-          onClose={() => setSidebarOpen(false)}
-        />
+        <div className={`
+          ${!isMobile && sidebarOpen ? 'w-64' : ''}
+          ${!isMobile && !sidebarOpen ? 'w-20' : ''}
+          ${isMobile ? (sidebarOpen ? 'fixed z-40 w-64' : 'hidden') : ''}
+          transition-all duration-300 ease-in-out
+        `}>
+          <Sidebar 
+            isOpen={sidebarOpen} 
+            isMobile={isMobile}
+            onClose={() => setSidebarOpen(false)}
+          />
+        </div>
 
-        {/* Main Content - with proper margin based on sidebar state */}
+        {/* Main Content - moderate padding */}
         <main 
           className={`
-            flex-1 transition-all duration-300 ease-in-out
-            ${!isMobile && sidebarOpen ? 'ml-64' : ''}
-            ${!isMobile && !sidebarOpen ? 'ml-20' : ''}
-            ${isMobile ? 'ml-0' : ''}
-            mt-16
-            min-h-[calc(100vh-4rem)]
+            flex-1 overflow-y-auto
           `}
         >
-          <div className={`
-            h-full
-            ${isMobile ? 'px-4' : 'px-4 sm:px-6 lg:px-8'}
-            py-6 sm:py-8
-          `}>
-            <div className="max-w-7xl mx-auto">
-              <Outlet />
-            </div>
+          <div className="p-3 sm:p-4">
+            <Outlet />
           </div>
         </main>
       </div>
